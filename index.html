@@ -60,7 +60,9 @@ async function finishDiscordLogin(){
   const user=await userResponse.json();
   loginButtons.forEach(b=>b.textContent='Logged in: '+(user.global_name||user.username));
   const panel=document.querySelector('#discord .discord-panel .muted');
-  if(panel)panel.textContent='Signed in as '+(user.global_name||user.username)+'. Connected for this browser session.';\n  document.getElementById('discordGate').style.display='none';\n  document.body.classList.add('discord-authenticated');
+  if(panel)panel.textContent='Signed in as '+(user.global_name||user.username)+'. Connected for this browser session.';
+  document.getElementById('discordGate').style.display='none';
+  document.body.classList.add('discord-authenticated');
  }catch(e){alert('Discord login could not finish in this browser. Please try again.')}
  finally{sessionStorage.removeItem('discord_pkce_verifier');sessionStorage.removeItem('discord_oauth_state');history.replaceState({},'',DISCORD_REDIRECT_URI)}
 }
