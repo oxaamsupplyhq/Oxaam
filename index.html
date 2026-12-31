@@ -34,6 +34,7 @@ let discordAccessToken=null;
 const loginButtons=[document.getElementById('discordLogin'),document.getElementById('heroDiscordLogin'),document.getElementById('gateDiscordLogin')].filter(Boolean);
 function b64url(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 async function startDiscordLogin(){
+ try{
  const random=new Uint8Array(32);crypto.getRandomValues(random);
  const verifier=b64url(random);
  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier));
@@ -43,7 +44,8 @@ async function startDiscordLogin(){
  sessionStorage.setItem('discord_pkce_verifier',verifier);
  sessionStorage.setItem('discord_oauth_state',state);
  const params=new URLSearchParams({client_id:DISCORD_CLIENT_ID,response_type:'code',redirect_uri:DISCORD_REDIRECT_URI,scope:'identify',state,code_challenge:challenge,code_challenge_method:'S256'});
- location.href='https://discord.com/oauth2/authorize?'+params.toString();
+ window.location.assign('https://discord.com/oauth2/authorize?'+params.toString());
+ }catch(e){alert('Discord login start error: '+(e&&e.message?e.message:'Please open this site in Chrome and try again.'));}
 }
 async function finishDiscordLogin(){
  const params=new URLSearchParams(location.search),code=params.get('code');
