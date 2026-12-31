@@ -31,8 +31,36 @@ document.getElementById('year').textContent=new Date().getFullYear();
 const DISCORD_CLIENT_ID='1587682324181680301';
 const DISCORD_REDIRECT_URI='https://oxaamsupplyhq.github.io/Oxaam/';
 let discordAccessToken=null;
+const TOKEN_KEY='oxaam_discord_refresh_token';
 const loginButtons=[document.getElementById('discordLogin'),document.getElementById('heroDiscordLogin'),document.getElementById('gateDiscordLogin')].filter(Boolean);
-function b64url(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function b64url(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'')}
+function setSignedIn(user){
+ document.getElementById('profileName').textContent=user.global_name||user.username;
+ document.getElementById('profileStatus').textContent='@'+user.username+' · Discord connected';
+ if(user.avatar)document.getElementById('profileAvatar').src='https://cdn.discordapp.com/avatars/'+user.id+'/'+user.avatar+'.png?size=256';
+ loginButtons.forEach(b=>b.textContent='Logged in: '+(user.global_name||user.username));
+ const panel=document.querySelector('#discord .discord-panel .muted');
+ if(panel)panel.textContent='Signed in as '+(user.global_name||user.username)+'. Your login is saved in this browser.';
+ document.getElementById('discordGate').style.display='none';
+ document.body.classList.add('discord-authenticated');
+ let logout=document.getElementById('discordLogout');
+ if(!logout){
+  logout=document.createElement('button');logout.id='discordLogout';logout.className='btn secondary';logout.type='button';logout.textContent='Log out';
+  document.querySelector('.header-actions').appendChild(logout);
+  logout.addEventListener('click',()=>{localStorage.removeItem(TOKEN_KEY);discordAccessToken=null;location.replace(DISCORD_REDIRECT_URI)});
+ }
+}
+async function fetchDiscordUser(token){
+ const response=await fetch('https://discord.com/api/v10/users/@me',{headers:{Authorization:'Bearer '+token}});
+ if(!response.ok)throw new Error('Could not load Discord profile');
+ return await response.json();
+}
+async function saveAndSetSession(tokenData){
+ discordAccessToken=tokenData.access_token;
+ if(tokenData.refresh_token)localStorage.setItem(TOKEN_KEY,tokenData.refresh_token);
+ const user=await fetchDiscordUser(discordAccessToken);
+ setSignedIn(user);
+}
 async function startDiscordLogin(){
  try{
  const random=new Uint8Array(32);crypto.getRandomValues(random);
@@ -49,25 +77,28 @@ async function startDiscordLogin(){
 }
 async function finishDiscordLogin(){
  const params=new URLSearchParams(location.search),code=params.get('code');
- if(!code)return;
+ if(!code)return false;
  const state=params.get('state'),savedState=sessionStorage.getItem('discord_oauth_state'),verifier=sessionStorage.getItem('discord_pkce_verifier');
- if(!state||state!==savedState||!verifier){alert('Discord login check failed. Please try again.');history.replaceState({},'',DISCORD_REDIRECT_URI);return}
+ if(!state||state!==savedState||!verifier){alert('Discord login check failed. Please try again.');history.replaceState({},'',DISCORD_REDIRECT_URI);return false}
  try{
   const body=new URLSearchParams({client_id:DISCORD_CLIENT_ID,grant_type:'authorization_code',code,redirect_uri:DISCORD_REDIRECT_URI,code_verifier:verifier});
   const tokenResponse=await fetch('https://discord.com/api/v10/oauth2/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
   if(!tokenResponse.ok)throw new Error('Token exchange failed');
-  const tokenData=await tokenResponse.json();discordAccessToken=tokenData.access_token;
-  const userResponse=await fetch('https://discord.com/api/v10/users/@me',{headers:{Authorization:'Bearer '+discordAccessToken}});
-  if(!userResponse.ok)throw new Error('Could not load Discord profile');
-  const user=await userResponse.json();\n  document.getElementById('profileName').textContent=user.global_name||user.username;\n  document.getElementById('profileStatus').textContent='@'+user.username+' · Discord connected';\n  if(user.avatar)document.getElementById('profileAvatar').src='https://cdn.discordapp.com/avatars/'+user.id+'/'+user.avatar+'.png?size=256';
-  loginButtons.forEach(b=>b.textContent='Logged in: '+(user.global_name||user.username));
-  const panel=document.querySelector('#discord .discord-panel .muted');
-  if(panel)panel.textContent='Signed in as '+(user.global_name||user.username)+'. Connected for this browser session.';
-  document.getElementById('discordGate').style.display='none';
-  document.body.classList.add('discord-authenticated');
- }catch(e){alert('Discord login could not finish in this browser. Please try again.')}
+  await saveAndSetSession(await tokenResponse.json());
+  return true;
+ }catch(e){alert('Discord login could not finish in this browser. Please try again.');return false}
  finally{sessionStorage.removeItem('discord_pkce_verifier');sessionStorage.removeItem('discord_oauth_state');history.replaceState({},'',DISCORD_REDIRECT_URI)}
 }
+async function restoreDiscordSession(){
+ const refreshToken=localStorage.getItem(TOKEN_KEY);
+ if(!refreshToken)return;
+ try{
+  const body=new URLSearchParams({client_id:DISCORD_CLIENT_ID,grant_type:'refresh_token',refresh_token:refreshToken});
+  const response=await fetch('https://discord.com/api/v10/oauth2/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
+  if(!response.ok)throw new Error('Saved session expired');
+  await saveAndSetSession(await response.json());
+ }catch(e){localStorage.removeItem(TOKEN_KEY)}
+}
 loginButtons.forEach(b=>b.addEventListener('click',startDiscordLogin));
-finishDiscordLogin();
+(async()=>{const completed=await finishDiscordLogin();if(!completed)await restoreDiscordSession()})();
 </script></body></html>
