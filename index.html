@@ -33,7 +33,7 @@ const DISCORD_REDIRECT_URI='https://oxaamsupplyhq.github.io/Oxaam/';
 let discordAccessToken=null;
 const TOKEN_KEY='oxaam_discord_session_v2';
 const loginButtons=[document.getElementById('discordLogin'),document.getElementById('heroDiscordLogin'),document.getElementById('gateDiscordLogin')].filter(Boolean);
-function b64url(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'')}
+function b64url(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes))).split('+').join('-').split('/').join('_').split('=').join('')}
 function setSignedIn(user){
  document.getElementById('profileName').textContent=user.global_name||user.username;
  document.getElementById('profileStatus').textContent='@'+user.username+' · Discord connected';
