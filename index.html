@@ -7,6 +7,11 @@
 .hero h1,.hero .eyebrow,.hero .sub,.hero .actions{animation:fadeUp .8s ease both}
 .hero .sub{animation-delay:.12s}.hero .actions{animation-delay:.22s}
 .tile,.banner{animation:fadeUp .7s ease both}
+body:not(.discord-authenticated)>header,body:not(.discord-authenticated)>main,body:not(.discord-authenticated)>footer{visibility:hidden}
+#discordGate{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 35%,#32121c,#09090d 65%)}
+body.discord-authenticated #discordGate{display:none}
+.gate-card{width:min(100%,440px);text-align:center;padding:34px 26px;border:1px solid #54202c;border-radius:20px;background:#14141b;box-shadow:0 25px 90px #0009}
+.gate-card h1{font-size:32px;margin:12px 0}.gate-card p{color:var(--muted);font-size:14px;line-height:1.6}
 .header-actions{display:flex;align-items:center;gap:10px}.header-actions .btn{cursor:pointer}.discord-panel{position:relative;overflow:hidden;border:1px solid #5865f2;background:radial-gradient(circle at 85% 20%,#5865f244,transparent 38%),linear-gradient(120deg,#17182d,#11121a);border-radius:18px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .discord-panel h2{margin:7px 0}.discord-icon{width:52px;height:52px;border-radius:15px;background:#5865f2;display:grid;place-items:center;font-size:28px;margin-bottom:15px}
 .discord-btn{background:#5865f2;border-color:#5865f2;color:#fff;box-shadow:0 8px 25px #5865f244}
@@ -26,7 +31,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 const DISCORD_CLIENT_ID='1587682324181680301';
 const DISCORD_REDIRECT_URI='https://oxaamsupplyhq.github.io/Oxaam/';
 let discordAccessToken=null;
-const loginButtons=[document.getElementById('discordLogin'),document.getElementById('heroDiscordLogin')].filter(Boolean);
+const loginButtons=[document.getElementById('discordLogin'),document.getElementById('heroDiscordLogin'),document.getElementById('gateDiscordLogin')].filter(Boolean);
 function b64url(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 async function startDiscordLogin(){
  const random=new Uint8Array(32);crypto.getRandomValues(random);
@@ -55,7 +60,7 @@ async function finishDiscordLogin(){
   const user=await userResponse.json();
   loginButtons.forEach(b=>b.textContent='Logged in: '+(user.global_name||user.username));
   const panel=document.querySelector('#discord .discord-panel .muted');
-  if(panel)panel.textContent='Signed in as '+(user.global_name||user.username)+'. Connected for this browser session.';
+  if(panel)panel.textContent='Signed in as '+(user.global_name||user.username)+'. Connected for this browser session.';\n  document.body.classList.add('discord-authenticated');
  }catch(e){alert('Discord login could not finish in this browser. Please try again.')}
  finally{sessionStorage.removeItem('discord_pkce_verifier');sessionStorage.removeItem('discord_oauth_state');history.replaceState({},'',DISCORD_REDIRECT_URI)}
 }
