@@ -7,18 +7,58 @@
 .hero h1,.hero .eyebrow,.hero .sub,.hero .actions{animation:fadeUp .8s ease both}
 .hero .sub{animation-delay:.12s}.hero .actions{animation-delay:.22s}
 .tile,.banner{animation:fadeUp .7s ease both}
-.discord-panel{position:relative;overflow:hidden;border:1px solid #5865f2;background:radial-gradient(circle at 85% 20%,#5865f244,transparent 38%),linear-gradient(120deg,#17182d,#11121a);border-radius:18px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.header-actions{display:flex;align-items:center;gap:10px}.header-actions .btn{cursor:pointer}.discord-panel{position:relative;overflow:hidden;border:1px solid #5865f2;background:radial-gradient(circle at 85% 20%,#5865f244,transparent 38%),linear-gradient(120deg,#17182d,#11121a);border-radius:18px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .discord-panel h2{margin:7px 0}.discord-icon{width:52px;height:52px;border-radius:15px;background:#5865f2;display:grid;place-items:center;font-size:28px;margin-bottom:15px}
 .discord-btn{background:#5865f2;border-color:#5865f2;color:#fff;box-shadow:0 8px 25px #5865f244}
 .discord-btn:hover{box-shadow:0 10px 35px #5865f288}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
-@media(max-width:700px){.nav{display:none}.top{padding:0 5%}.section{padding:45px 5%}.grid{grid-template-columns:1fr}.hero{min-height:530px}.hero h1{letter-spacing:-2px}.banner{align-items:flex-start;flex-direction:column}}
+@media(max-width:700px){.nav{display:none}.header-actions .status{display:none}.header-actions .btn{padding:10px 12px;font-size:11px}.top{padding:0 5%}.section{padding:45px 5%}.grid{grid-template-columns:1fr}.hero{min-height:530px}.hero h1{letter-spacing:-2px}.banner{align-items:flex-start;flex-direction:column}}
 </style></head><body>
-<header class="top"><a class="brand" href="#"><svg class="mark" viewBox="0 0 100 100"><path fill="#ed1737" d="M7 12h47c24 0 40 17 40 39v8c0 22-16 38-39 38H52L25 72h26l9-12H25L10 43h43l9-10H24z"/><circle cx="66" cy="55" r="18" fill="#09090d"/><circle cx="66" cy="55" r="10" fill="#ed1737"/></svg>Oxaam$upply™HQ</a><nav class="nav"><a href="#home">Home</a><a href="#store">Store</a><a href="#about">About</a><a href="#rules">Rules</a><a href="#discord">Discord</a><a href="#contact">Contact</a></nav><span class="status">Oxaam$upply™HQ · 24/7</span></header>
-<main id="home"><section class="hero"><div><svg class="hero-logo" viewBox="0 0 100 100"><path fill="#ed1737" d="M7 12h47c24 0 40 17 40 39v8c0 22-16 38-39 38H52L25 72h26l9-12H25L10 43h43l9-10H24z"/><circle cx="66" cy="55" r="18" fill="#09090d"/><circle cx="66" cy="55" r="10" fill="#ed1737"/></svg><div class="eyebrow">Your digital supply destination</div><h1>SUPPLY SMART.<br><em>MOVE DIFFERENT.</em></h1><p class="sub">Welcome to Oxaam$upply™HQ — a clean, modern hub built for digital drops, useful resources and community updates. Explore what's coming next.</p><div class="actions"><a class="btn primary" href="#store">Explore store ↗</a><a class="btn secondary" href="#about">Discover HQ</a></div></div></section>
+<header class="top"><a class="brand" href="#"><svg class="mark" viewBox="0 0 100 100"><path fill="#ed1737" d="M7 12h47c24 0 40 17 40 39v8c0 22-16 38-39 38H52L25 72h26l9-12H25L10 43h43l9-10H24z"/><circle cx="66" cy="55" r="18" fill="#09090d"/><circle cx="66" cy="55" r="10" fill="#ed1737"/></svg>Oxaam$upply™HQ</a><nav class="nav"><a href="#home">Home</a><a href="#store">Store</a><a href="#about">About</a><a href="#rules">Rules</a><a href="#discord">Discord</a><a href="#contact">Contact</a></nav><div class="header-actions"><button class="btn discord-btn" id="discordLogin" type="button">Login with Discord</button><span class="status">Oxaam$upply™HQ · 24/7</span></div></header>
+<main id="home"><section class="hero"><div><svg class="hero-logo" viewBox="0 0 100 100"><path fill="#ed1737" d="M7 12h47c24 0 40 17 40 39v8c0 22-16 38-39 38H52L25 72h26l9-12H25L10 43h43l9-10H24z"/><circle cx="66" cy="55" r="18" fill="#09090d"/><circle cx="66" cy="55" r="10" fill="#ed1737"/></svg><div class="eyebrow">Your digital supply destination</div><h1>SUPPLY SMART.<br><em>MOVE DIFFERENT.</em></h1><p class="sub">Welcome to Oxaam$upply™HQ — a clean, modern hub built for digital drops, useful resources and community updates. Explore what's coming next.</p><div class="actions"><a class="btn primary" href="#store">Explore store ↗</a><a class="btn secondary" href="#about">Discover HQ</a><button class="btn discord-btn" id="heroDiscordLogin" type="button">Login with Discord</button></div></div></section>
 <section class="section" id="store"><div class="section-head"><div><div class="eyebrow">Explore the hub</div><h2>Store & collections</h2><div class="muted">A home for upcoming products and digital collections.</div></div><span class="status">COMING SOON</span></div><div class="grid"><article class="tile"><div class="ico">✦</div><h3>Digital products</h3><p>Useful digital items and resources. New drops will be listed here.</p></article><article class="tile"><div class="ico">◈</div><h3>Community picks</h3><p>Curated favourites, updates and featured releases in one place.</p></article><article class="tile"><div class="ico">⌁</div><h3>New arrivals</h3><p>Check back for announcements when the next collection goes live.</p></article></div></section>
 <section class="section" id="about"><div class="banner"><div><div class="eyebrow">About Oxaam$upply</div><h2>Built for the next drop.</h2><p class="muted">A focused digital HQ with a bold identity, simple navigation and room to grow.</p></div><span class="status">24/7 HQ</span></div></section>
 <section class="section" id="rules"><div class="eyebrow">Community guidelines</div><h2>Rules & standards</h2><div class="grid"><article class="tile"><div class="ico">01</div><h3>Respect everyone</h3><p>Keep communication respectful. Harassment and hate are not welcome.</p></article><article class="tile"><div class="ico">02</div><h3>Stay genuine</h3><p>No scams, impersonation, misleading listings or suspicious links.</p></article><article class="tile"><div class="ico">03</div><h3>Use responsibly</h3><p>Follow applicable laws and each product's stated terms.</p></article></div></section>
 <section class="section" id="discord"><div class="discord-panel"><div><div class="discord-icon">☁</div><div class="eyebrow">Join the community</div><h2>Meet us on Discord.</h2><p class="muted">Get community updates, connect with members and catch the latest Oxaam$upply™HQ news.</p><a class="btn discord-btn" href="https://discord.gg/XzKxVUc9fR" target="_blank" rel="noopener noreferrer">Join Discord server ↗</a></div><span class="status">COMMUNITY · ONLINE</span></div></section>
 <section class="section" id="contact"><div class="banner"><div><div class="eyebrow">Official server</div><h2>Oxaam$upply™HQ</h2><p class="muted">Official server · Open 24/7</p></div><span class="status">● ONLINE 24/7</span></div></section></main>
-<footer class="footer"><span><strong>Oxaam$upply™HQ</strong> · Digital Supply Hub</span><span>Independent project · Open 24/7</span><span>© <span id="year"></span> Oxaam$upply</span></footer><script>document.getElementById('year').textContent=new Date().getFullYear();</script></body></html>
+<footer class="footer"><span><strong>Oxaam$upply™HQ</strong> · Digital Supply Hub</span><span>Independent project · Open 24/7</span><span>© <span id="year"></span> Oxaam$upply</span></footer><script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const DISCORD_CLIENT_ID='1587682324181680301';
+const DISCORD_REDIRECT_URI='https://oxaamsupplyhq.github.io/Oxaam/';
+let discordAccessToken=null;
+const loginButtons=[document.getElementById('discordLogin'),document.getElementById('heroDiscordLogin')].filter(Boolean);
+function b64url(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function startDiscordLogin(){
+ const random=new Uint8Array(32);crypto.getRandomValues(random);
+ const verifier=b64url(random);
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier));
+ const challenge=b64url(digest);
+ const stateBytes=new Uint8Array(24);crypto.getRandomValues(stateBytes);
+ const state=b64url(stateBytes);
+ sessionStorage.setItem('discord_pkce_verifier',verifier);
+ sessionStorage.setItem('discord_oauth_state',state);
+ const params=new URLSearchParams({client_id:DISCORD_CLIENT_ID,response_type:'code',redirect_uri:DISCORD_REDIRECT_URI,scope:'identify',state,code_challenge:challenge,code_challenge_method:'S256'});
+ location.href='https://discord.com/oauth2/authorize?'+params.toString();
+}
+async function finishDiscordLogin(){
+ const params=new URLSearchParams(location.search),code=params.get('code');
+ if(!code)return;
+ const state=params.get('state'),savedState=sessionStorage.getItem('discord_oauth_state'),verifier=sessionStorage.getItem('discord_pkce_verifier');
+ if(!state||state!==savedState||!verifier){alert('Discord login check failed. Please try again.');history.replaceState({},'',DISCORD_REDIRECT_URI);return}
+ try{
+  const body=new URLSearchParams({client_id:DISCORD_CLIENT_ID,grant_type:'authorization_code',code,redirect_uri:DISCORD_REDIRECT_URI,code_verifier:verifier});
+  const tokenResponse=await fetch('https://discord.com/api/v10/oauth2/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
+  if(!tokenResponse.ok)throw new Error('Token exchange failed');
+  const tokenData=await tokenResponse.json();discordAccessToken=tokenData.access_token;
+  const userResponse=await fetch('https://discord.com/api/v10/users/@me',{headers:{Authorization:'Bearer '+discordAccessToken}});
+  if(!userResponse.ok)throw new Error('Could not load Discord profile');
+  const user=await userResponse.json();
+  loginButtons.forEach(b=>b.textContent='Logged in: '+(user.global_name||user.username));
+  const panel=document.querySelector('#discord .discord-panel .muted');
+  if(panel)panel.textContent='Signed in as '+(user.global_name||user.username)+'. Connected for this browser session.';
+ }catch(e){alert('Discord login could not finish in this browser. Please try again.')}
+ finally{sessionStorage.removeItem('discord_pkce_verifier');sessionStorage.removeItem('discord_oauth_state');history.replaceState({},'',DISCORD_REDIRECT_URI)}
+}
+loginButtons.forEach(b=>b.addEventListener('click',startDiscordLogin));
+finishDiscordLogin();
+</script></body></html>
